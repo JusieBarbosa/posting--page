@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialPost - Compartilhe suas ideias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+            min-height: 100vh;
+            color: #1a1a2e;
+        }
+
+        /* ===== NAVEGAÇÃO ===== */
+        nav {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1.2rem 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .nav-badge {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #667eea;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+
+        /* ===== FORMULÁRIO DE CRIAÇÃO ===== */
+        .post-form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .post-form-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-header .avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .form-header p {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== FEED DE POSTS ===== */
+        .feed-section {
+            background: transparent;
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .feed-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .feed-stats {
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .posts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* ===== CARD DE POST ===== */
+        .post-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .post-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .post-user-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .post-user-info p {
+            font-size: 0.7rem;
+            color: #999;
+        }
+
+        .post-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0.5rem 0 1rem 0;
+            padding-left: 3.5rem;
+        }
+
+        .post-body {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 1rem;
+            padding-left: 3.5rem;
+        }
+
+        .post-footer {
+            padding-left: 3.5rem;
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .post-footer span {
+            font-size: 0.8rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .post-footer span:hover {
+            color: #667eea;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 20px;
+            color: #999;
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== ALERTAS ===== */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        /* ===== RODAPÉ ===== */
+        footer {
+            background: #1a1a2e;
+            color: #888;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .post-title, .post-body, .post-footer {
+                padding-left: 0;
+            }
+
+            .post-header {
+                margin-bottom: 1rem;
+            }
+
+            .form-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGAÇÃO -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                Social<span>Post</span>
+            </div>
+            <div class="nav-badge">
+                ✨ Compartilhe suas ideias
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- SEÇÃO DE CRIAÇÃO DE POST -->
+        <section class="post-form-section">
+            <div class="form-header">
+                <div class="avatar">
+                    ✍️
+                </div>
+                <div>
+                    <h2>Criar nova publicação</h2>
+                    <p>Compartilhe o que você está pensando...</p>
+                </div>
+            </div>
+
+            <form id="post-form">
+                <div class="form-group">
+                    <label for="post-title">📌 Título da publicação</label>
+                    <input type="text" id="post-title" name="title" placeholder="Ex: Minha experiência aprendendo programação" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-content">💬 Conteúdo</label>
+                    <textarea id="post-content" name="body" placeholder="Escreva seu post aqui..." required></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn">
+                    🚀 Publicar agora
+                </button>
+            </form>
+        </section>
+
+        <!-- SEÇÃO DE FEED (EXIBIÇÃO DOS POSTS) -->
+        <section class="feed-section">
+            <div class="feed-header">
+                <h3>📱 Feed de Publicações</h3>
+                <div class="feed-stats" id="posts-count">
+                    Nenhum post ainda
+                </div>
+            </div>
+            <div id="alert-container"></div>
+            <div id="posts-container" class="posts-grid">
+                <div class="empty-state">
+                    <div class="icon">📭</div>
+                    <p>Nenhuma publicação ainda.</p>
+                    <p style="font-size: 0.85rem;">Crie seu primeiro post acima! 👆</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 SocialPost - Simulador de rede social | Consumindo API JSONPlaceholder</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+            <a href="#">Sobre</a> | 
+            <a href="#">Contato</a> | 
+            <a href="#">Termos de Uso</a>
+        </p>
+    </footer>
+
+    <script>
+        // ===== CLASS FETCH WRAPPER =====
+        class PacoteBuscador {
+            constructor(baseURL) {
+                this.baseURL = baseURL;
+            }
+
+            post(endpoint, body) {
+                return fetch(this.baseURL + endpoint, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(body)
+                }).then(response => response.json());
+            }
+        }
+
+        // ===== SELETORES DOM =====
+        const form = document.querySelector("#post-form");
+        const tituloInput = document.querySelector("#post-title");
+        const conteudoInput = document.querySelector("#post-content");
+        const postsContainer = document.querySelector("#posts-container");
+        const postsCountSpan = document.querySelector("#posts-count");
+        const alertContainer = document.querySelector("#alert-container");
+        const submitBtn = document.querySelector("#submit-btn");
+
+        // ===== VARIÁVEL PARA ARMAZENAR POSTS =====
+        let posts = [];
+
+        // ===== FUNÇÃO PARA EXIBIR ALERTAS =====
+        const mostrarAlerta = (mensagem, tipo = "success") => {
+            const alertDiv = document.createElement("div");
+            alertDiv.className = `alert alert-${tipo}`;
+            alertDiv.innerHTML = mensagem;
+            alertContainer.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        };
+
+        // ===== FUNÇÃO PARA ESCAPAR HTML (SEGURANÇA) =====
+        const escaparHtml = (texto) => {
+            if (!texto) return '';
+            const div = document.createElement('div');
+            div.textContent = texto;
+            return div.innerHTML;
+        };
+
+        // ===== FUNÇÃO PARA RENDERIZAR POSTS =====
+        const renderizarPosts = () => {
+            if (!postsContainer) return;
+
+            if (posts.length === 0) {
+                postsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📭</div>
+                        <p>Nenhuma publicação ainda.</p>
+                        <p style="font-size: 0.85rem;">Crie seu primeiro post acima! 👆</p>
+                    </div>
+                `;
+                postsCountSpan.textContent = "Nenhum post ainda";
+                return;
+            }
+
+            postsCountSpan.textContent = `${posts.length} ${posts.length === 1 ? 'publicação' : 'publicações'}`;
+
+            postsContainer.innerHTML = posts.map((post, index) => `
+                <article class="post-card" data-post-id="${post.id || index}">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            👤
+                        </div>
+                        <div class="post-user-info">
+                            <h4>Usuário ${post.userId || 1}</h4>
+                            <p>Publicado agora • ID: ${post.id || 'local'}</p>
+                        </div>
+                    </div>
+                    <h2 class="post-title">${escaparHtml(post.title)}</h2>
+                    <p class="post-body">${escaparHtml(post.body)}</p>
+                    <div class="post-footer">
+                        <span>❤️ Curtir</span>
+                        <span>💬 Comentar</span>
+                        <span>🔗 Compartilhar</span>
+                    </div>
+                </article>
+            `).join('');
+        };
+
+        // ===== FUNÇÃO PARA ADICIONAR POST LOCALMENTE =====
+        const adicionarPostLocal = (dadosPost) => {
+            const novoPost = {
+                id: Date.now(),
+                title: dadosPost.title,
+                body: dadosPost.body,
+                userId: dadosPost.userId || 1
+            };
+            posts.unshift(novoPost);
+            renderizarPosts();
+            return novoPost;
+        };
+
+        // ===== FUNÇÃO PARA ENVIAR POST PARA A API =====
+        const enviarPostParaAPI = async (dadosPost) => {
+            const API = new PacoteBuscador("https://jsonplaceholder.typicode.com");
+            
+            try {
+                const resposta = await API.post("/posts", dadosPost);
+                return resposta;
+            } catch (erro) {
+                console.error("Erro na API:", erro);
+                throw erro;
+            }
+        };
+
+        // ===== FUNÇÃO PRINCIPAL DE CRIAÇÃO DE POST =====
+        const criarPost = async (evento) => {
+            evento.preventDefault();
+            
+            const titulo = tituloInput.value.trim();
+            const conteudo = conteudoInput.value.trim();
+
+            if (!titulo || !conteudo) {
+                mostrarAlerta("❌ Por favor, preencha tanto o título quanto o conteúdo!", "error");
+                return;
+            }
+
+            const textoOriginalBotao = submitBtn.innerHTML;
+            submitBtn.innerHTML = "⏳ Enviando...";
+            submitBtn.disabled = true;
+
+            const dados = {
+                title: titulo,
+                body: conteudo,
+                userId: 1
+            };
+
+            try {
+                const postLocal = adicionarPostLocal(dados);
+                
+                const respostaAPI = await enviarPostParaAPI(dados);
+                
+                const indicePost = posts.findIndex(p => p.id === postLocal.id);
+                if (indicePost !== -1 && respostaAPI.id) {
+                    posts[indicePost].id = respostaAPI.id;
+                    renderizarPosts();
+                }
+                
+                tituloInput.value = "";
+                conteudoInput.value = "";
+                
+                mostrarAlerta("✅ Post publicado com sucesso! (ID: " + (respostaAPI.id || 'local') + ")", "success");
+                
+                document.querySelector('.feed-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+            } catch (erro) {
+                console.error("Erro ao criar post:", erro);
+                mostrarAlerta("❌ Erro ao publicar. Verifique sua conexão e tente novamente.", "error");
+                
+                posts = posts.filter(p => p.id !== postLocal.id);
+                renderizarPosts();
+            } finally {
+                submitBtn.innerHTML = textoOriginalBotao;
+                submitBtn.disabled = false;
+            }
+        };
+
+        // ===== FUNÇÃO PARA CARREGAR POSTS INICIAIS DA API =====
+        const carregarPostsIniciais = async () => {
+            try {
+                const resposta = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=5');
+                const postsIniciais = await resposta.json();
+                
+                posts = postsIniciais.map(post => ({
+                    id: post.id,
+                    title: post.title,
+                    body: post.body,
+                    userId: post.userId
+                }));
+                
+                renderizarPosts();
+                mostrarAlerta(`📚 Carregados ${posts.length} posts de exemplo da API!`, "success");
+            } catch (erro) {
+                console.error("Erro ao carregar posts iniciais:", erro);
+                mostrarAlerta("⚠️ Não foi possível carregar posts de exemplo.", "error");
+            }
+        };
+
+        // ===== EVENT LISTENER DO FORMULÁRIO =====
+        if (form) {
+            form.addEventListener("submit", criarPost);
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        carregarPostsIniciais();
+
+        console.log("🚀 SocialPost inicializado! API: https://jsonplaceholder.typicode.com/posts");
+    </script>
+</body>
+</html>
